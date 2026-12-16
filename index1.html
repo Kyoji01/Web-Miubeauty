@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiuBeauty CBT Studio - Luyện Thi Thẩm Mỹ Hàn - Việt</title>
+  <style>
+    :root {
+      --primary: #e11d48;
+      --primary-hover: #be123c;
+      --primary-light: #ffe4e6;
+      --bg: #fff1f2;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #fecdd3;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+    body.theme-cbt {
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --primary-light: #e0f2fe;
+      --bg: #f0f9ff;
+      --border: #bae6fd;
+    }
+    body.theme-gold {
+      --primary: #b45309;
+      --primary-hover: #92400e;
+      --primary-light: #fef3c7;
+      --bg: #fffbeb;
+      --border: #fde68a;
+    }
+    body.theme-purple {
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --primary-light: #ede9fe;
+      --bg: #f5f3ff;
+      --border: #ddd6fe;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, 'Malgun Gothic', sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); transition: 0.25s; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 16px; }
+    .header {
+      background: var(--card); border-bottom: 2px solid var(--border);
+      padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--primary);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 18px; overflow: hidden;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .brand h1 { margin: 0; font-size: 19px; color: var(--primary); }
+    .brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+      font-size: 13.5px; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
+    }
+    .btn:hover { background: var(--primary-light); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-sm { padding: 6px 10px; font-size: 12.5px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .form-control {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 14px; outline: none;
+    }
+    .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+    .form-control:disabled { background: #f1f5f9; color: #475569; cursor: not-allowed; }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px;
+      font-weight: 700; background: var(--primary-light); color: var(--primary);
+    }
+    .badge-lock { background: #fef3c7; color: #b45309; }
+    .badge-ok { background: #dcfce7; color: #15803d; }
+    .hidden { display: none !important; }
+    .exam-card {
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      background: #fff; transition: 0.2s;
+    }
+    .exam-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .quiz-layout { display: grid; grid-template-columns: 1fr 270px; gap: 16px; }
+    @media (max-width: 820px) { .quiz-layout { grid-template-columns: 1fr; } }
+    .option-item {
+      border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 12px 14px;
+      margin-bottom: 10px; cursor: pointer; display: flex; gap: 10px; align-items: flex-start;
+      transition: 0.15s;
+    }
+    .option-item:hover { border-color: var(--primary); background: var(--primary-light); }
+    .option-item.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 600; }
+    .option-item.correct { border-color: var(--success); background: #dcfce7; }
+    .option-item.wrong { border-color: var(--danger); background: #fee2e2; }
+    .omr-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+    .omr-btn {
+      padding: 7px 0; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff;
+      font-weight: 600; font-size: 12.5px; cursor: pointer; position: relative;
+    }
+    .omr-btn.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .omr-btn.current { outline: 2.5px solid #0f172a; }
+    .omr-btn.flagged::after {
+      content: '⚑'; position: absolute; top: -4px; right: 2px; color: #f59e0b; font-size: 11px;
+    }
+    .vi-text { color: #475569; font-size: 13.5px; margin-top: 4px; font-style: italic; }
+    body.hide-vi .vi-text { display: none; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+    }
+    .modal {
+      background: #fff; border-radius: 14px; max-width: 520px; width: 100%;
+      padding: 22px; box-shadow: 0 20px 35px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { border: 1px solid #e2e8f0; padding: 9px 10px; text-align: left; }
+    th { background: var(--primary-light); color: var(--text); }
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1.5px solid var(--border); padding-bottom: 10px; margin-bottom: 16px; }
+    .info-banner {
+      background: #f8fafc; border-left: 4px solid var(--primary); padding: 10px 14px;
+      border-radius: 6px; font-size: 13px; color: #334155; margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="brand">
+    <div class="brand-logo" id="brandLogoBox">MB</div>
+    <div>
+      <h1 id="brandTitle">MiuBeauty CBT Studio</h1>
+      <p id="brandSubtitle">Hệ thống luyện thi chứng chỉ Chăm sóc da Hàn - Việt (피부미용사)</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <span class="badge" id="deviceBadge">Thiết bị: ...</span>
+    <button class="btn btn-sm" onclick="document.getElementById('importExamInput').click()">📥 Nhận đề mới (.json)</button>
+    <input type="file" id="importExamInput" accept=".json" class="hidden" onchange="importExamPack(event)" />
+    <button class="btn btn-sm" onclick="showView('historyView')">📊 Lịch sử thi</button>
+    <button class="btn btn-sm" onclick="showView('homeView')">🏠 Trang chủ</button>
+    <button class="btn btn-sm btn-primary hidden" id="adminEntryBtn" onclick="openAdminGate()">🔐 Quản trị GV</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- STUDENT PROFILE & HOME VIEW -->
+  <div id="homeView">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h2 style="margin:0; font-size:18px;">👤 Hồ sơ Học viên (Khóa 1 lần trên mỗi thiết bị)</h2>
+        <div id="profileStatusArea"></div>
+      </div>
+
+      <div class="info-banner" id="profileNotice">
+        Mỗi thiết bị chỉ được đăng ký thông tin học viên <strong>01 lần duy nhất</strong> để chống thi hộ. Nếu nhập sai, vui lòng liên hệ giáo viên để được hỗ trợ mở khóa chỉnh sửa.
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Họ và tên học viên *</label>
+          <input type="text" id="stuName" class="form-control" placeholder="Ví dụ: Nguyễn Thị Hoa" />
+        </div>
+        <div class="form-group">
+          <label>Email đăng nhập (Định danh học viên) *</label>
+          <input type="email" id="stuEmail" class="form-control" placeholder="Ví dụ: hoa.nguyen@gmail.com" />
+        </div>
+        <div class="form-group">
+          <label>Số điện thoại / Lớp học *</label>
+          <input type="text" id="stuClass" class="form-control" placeholder="Ví dụ: 010-1234-5678 / Lớp Tối K12" />
+        </div>
+        <div class="form-group" style="display:flex; flex-direction:column; justify-content:flex-end;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="saveProfileBtn" onclick="lockStudentProfile()">🔒 Xác nhận & Khóa hồ sơ</button>
+            <button class="btn hidden" id="teacherUnlockBtn" onclick="openUnlockProfileModal()">🛠️ GV Mở khóa sửa thông tin</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h2 style="margin:0; font-size:18px;">📚 Danh sách Bộ đề luyện thi CBT</h2>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <label style="font-size:13px; cursor:pointer;"><input type="checkbox" id="shuffleQ" checked /> Trộn câu hỏi</label>
+          <label style="font-size:13px; cursor:pointer;"><input type="checkbox" id="shuffleOpt" checked /> Trộn đáp án</label>
+        </div>
+      </div>
+      <div class="grid-2" id="examListGrid"></div>
+    </div>
+  </div>
+
+  <!-- QUIZ ROOM VIEW -->
+  <div id="quizView" class="hidden">
+    <div class="card" style="padding:12px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <strong id="activeExamTitle" style="color:var(--primary); font-size:16px;">Đề thi</strong>
+        <div style="font-size:12.5px; color:var(--muted);" id="activeStudentInfo"></div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="toggleVietnamese()">🌐 Ẩn/Hiện Tiếng Việt</button>
+        <span class="badge" style="font-size:14px; padding:6px 12px;" id="timerDisplay">⏱ 60:00</span>
+        <button class="btn btn-sm btn-success" onclick="submitQuiz(false)">✅ Nộp bài</button>
+      </div>
+    </div>
+
+    <div class="quiz-layout">
+      <div class="card" id="questionBox"></div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>Bảng đáp án (OMR)</strong>
+          <span style="font-size:12px; color:var(--muted);" id="progressText">0/0</span>
+        </div>
+        <div class="omr-grid" id="omrGrid"></div>
+        <hr style="border:none; border-top:1px solid #e2e8f0; margin:14px 0;" />
+        <div style="font-size:12px; color:var(--muted); line-height:1.6;">
+          • Ô màu nổi: Đã chọn đáp án<br/>
+          • Cờ vàng (⚑): Đánh dấu xem lại<br/>
+          • Tiến độ được lưu tự động trên máy
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT & REVIEW VIEW -->
+  <div id="resultView" class="hidden">
+    <div class="card" style="text-align:center;">
+      <h2 style="margin-top:0;">🎯 Kết quả bài thi CBT</h2>
+      <div style="font-size:42px; font-weight:800; color:var(--primary);" id="scoreValue">0 điểm</div>
+      <p id="passStatusText" style="font-weight:700; font-size:16px;"></p>
+      <p id="resultMetaText" style="font-size:13px; color:var(--muted);"></p>
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:14px;">
+        <button class="btn btn-primary" onclick="retryWrongQuestions()">🔁 Làm lại các câu sai</button>
+        <button class="btn" onclick="copyResultReport()">📋 Sao chép báo cáo gửi GV</button>
+        <button class="btn" onclick="showView('homeView')">🏠 Về trang chủ</button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+        <h3 style="margin:0;">📖 Chi tiết đáp án & Điểm cần nhớ (핵심 포인트)</h3>
+        <label style="font-size:13px; cursor:pointer;"><input type="checkbox" id="filterWrongOnly" onchange="renderReviewList()" /> Chỉ hiện câu làm sai</label>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+
+  <!-- HISTORY VIEW -->
+  <div id="historyView" class="hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h2 style="margin:0; font-size:18px;">📊 Lịch sử làm bài của học viên</h2>
+        <button class="btn btn-sm btn-success" onclick="exportHistoryCSV()">📥 Xuất Excel (.csv)</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Thời gian</th>
+              <th>Học viên</th>
+              <th>Email</th>
+              <th>Bộ đề</th>
+              <th>Điểm</th>
+              <th>Kết quả</th>
+              <th>Mã thiết bị</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEACHER ADMIN STUDIO VIEW -->
+  <div id="adminView" class="hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h2 style="margin:0; color:var(--primary);">🎓 Bảng Quản Trị Giáo Viên (Admin Studio)</h2>
+          <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Chế độ ẩn dành riêng cho giáo viên (?admin=1)</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm btn-primary" onclick="exportExamPackJSON()">📤 Xuất gói đề (.json) gửi HV</button>
+          <button class="btn btn-sm btn-success" onclick="exportStandaloneHTML()">💾 Xuất tệp Web mới (.html)</button>
+        </div>
+      </div>
+
+      <div class="tab-bar">
+        <button class="btn btn-sm btn-primary" onclick="switchAdminTab('tabAddQ')">➕ Thêm câu hỏi & Tạo đề</button>
+        <button class="btn btn-sm" onclick="switchAdminTab('tabManageExams')">📂 Quản lý bộ đề</button>
+        <button class="btn btn-sm" onclick="switchAdminTab('tabStudents')">👥 Hỗ trợ Học viên & Điểm</button>
+        <button class="btn btn-sm" onclick="switchAdminTab('tabBranding')">🎨 Giao diện & Cài đặt</button>
+      </div>
+
+      <!-- TAB 1: ADD QUESTION -->
+      <div id="tabAddQ">
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Chọn bộ đề thêm vào *</label>
+            <select id="admTargetExam" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label>Đáp án đúng *</label>
+            <select id="admCorrectIdx" class="form-control">
+              <option value="0">Đáp án ①</option>
+              <option value="1">Đáp án ②</option>
+              <option value="2">Đáp án ③</option>
+              <option value="3">Đáp án ④</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Câu hỏi Tiếng Hàn *</label>
+            <textarea id="admQKo" class="form-control" rows="2" placeholder="Nhập câu hỏi tiếng Hàn..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Dịch nghĩa Tiếng Việt</label>
+            <textarea id="admQVi" class="form-control" rows="2" placeholder="Nhập bản dịch tiếng Việt..."></textarea>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group"><label>① Tiếng Hàn / Tiếng Việt</label><input id="admOpt0Ko" class="form-control" placeholder="Đáp án 1 (Hàn)" /><input id="admOpt0Vi" class="form-control" style="margin-top:4px;" placeholder="Dịch 1 (Việt)" /></div>
+          <div class="form-group"><label>② Tiếng Hàn / Tiếng Việt</label><input id="admOpt1Ko" class="form-control" placeholder="Đáp án 2 (Hàn)" /><input id="admOpt1Vi" class="form-control" style="margin-top:4px;" placeholder="Dịch 2 (Việt)" /></div>
+          <div class="form-group"><label>③ Tiếng Hàn / Tiếng Việt</label><input id="admOpt2Ko" class="form-control" placeholder="Đáp án 3 (Hàn)" /><input id="admOpt2Vi" class="form-control" style="margin-top:4px;" placeholder="Dịch 3 (Việt)" /></div>
+          <div class="form-group"><label>④ Tiếng Hàn / Tiếng Việt</label><input id="admOpt3Ko" class="form-control" placeholder="Đáp án 4 (Hàn)" /><input id="admOpt3Vi" class="form-control" style="margin-top:4px;" placeholder="Dịch 4 (Việt)" /></div>
+        </div>
+        <div class="form-group">
+          <label>Giải thích & Điểm cần nhớ (핵심 포인트)</label>
+          <textarea id="admExplain" class="form-control" rows="2" placeholder="Giải thích ngắn gọn giúp học viên nhớ mẹo làm bài..."></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="addNewQuestion()">➕ Lưu câu hỏi vào bộ đề</button>
+      </div>
+
+      <!-- TAB 2: MANAGE EXAMS -->
+      <div id="tabManageExams" class="hidden">
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="form-group">
+            <label>Tên bộ đề mới</label>
+            <input id="newExamName" class="form-control" placeholder="Ví dụ: Đề tổng hợp Khử trùng & Luật vệ sinh" />
+          </div>
+          <div class="form-group">
+            <label>Thời gian làm bài (phút)</label>
+            <input id="newExamMinutes" type="number" class="form-control" value="60" />
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="createNewExamSet()">📁 Tạo bộ đề mới</button>
+        <hr style="border:none; border-top:1px solid #e2e8f0; margin:16px 0;" />
+        <div id="adminExamList"></div>
+      </div>
+
+      <!-- TAB 3: STUDENT SUPPORT & SYNC -->
+      <div id="tabStudents" class="hidden">
+        <div class="info-banner">
+          <strong>Hỗ trợ học viên đổi tên / email trên thiết bị:</strong><br/>
+          1. Trên máy giáo viên: Bạn có thể bấm nút <em>"Mở khóa hồ sơ trên máy này"</em> bên dưới.<br/>
+          2. Trên máy học viên ở xa: Gửi cho học viên đường dẫn kèm đuôi <code>?unlock=1</code> (ví dụ: <code>tenweb.com/?unlock=1</code>) và cấp mã mở khóa giáo viên để học viên tự sửa lại thông tin bị nhập nhầm.
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+          <button class="btn btn-primary" onclick="adminResetCurrentDeviceProfile()">🔓 Mở khóa hồ sơ trên thiết bị hiện tại</button>
+          <button class="btn btn-success" onclick="exportHistoryCSV()">📥 Tải bảng điểm CSV</button>
+        </div>
+        <div class="form-group">
+          <label>Google Sheets Webhook URL (Tự động đồng bộ điểm & đăng ký học viên về bảng tính của GV)</label>
+          <input id="admWebhookUrl" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <button class="btn btn-primary" onclick="saveBrandingSettings()">💾 Lưu cấu hình Webhook</button>
+      </div>
+
+      <!-- TAB 4: BRANDING & THEME -->
+      <div id="tabBranding" class="hidden">
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Tên Trung tâm / Học viện</label>
+            <input id="admBrandTitle" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>Mô tả phụ (Subtitle)</label>
+            <input id="admBrandSub" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>Tông màu giao diện</label>
+            <select id="admTheme" class="form-control">
+              <option value="theme-rose">Hồng Thẩm Mỹ (Rose)</option>
+              <option value="theme-cbt">Xanh Chuẩn CBT (Blue)</option>
+              <option value="theme-gold">Vàng Sang Trọng (Gold)</option>
+              <option value="theme-purple">Tím Lavender (Purple)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Logo trung tâm (Tải ảnh lên)</label>
+            <input type="file" accept="image/*" class="form-control" onchange="uploadBrandLogo(event)" />
+          </div>
+          <div class="form-group">
+            <label>Mật khẩu Quản trị hiện tại</label>
+            <input id="admPasswordInput" type="text" class="form-control" />
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="saveBrandingSettings()">💾 Lưu giao diện & Mật khẩu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div id="adminModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h3 style="margin-top:0;">🔐 Đăng nhập Giáo viên / Quản trị viên</h3>
+    <p style="font-size:13.5px; color:var(--muted);">Nhập mật khẩu quản trị để vào khu vực tải thêm đề thi, chỉnh sửa giao diện và hỗ trợ học viên.</p>
+    <div class="form-group">
+      <input type="password" id="adminPassField" class="form-control" placeholder="Nhập mật khẩu quản trị..." onkeydown="if(event.key==='Enter') verifyAdminPass()" />
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn" onclick="closeModal('adminModal')">Hủy</button>
+      <button class="btn btn-primary" onclick="verifyAdminPass()">Đăng nhập</button>
+    </div>
+  </div>
+</div>
+
+<!-- UNLOCK STUDENT PROFILE MODAL -->
+<div id="unlockModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h3 style="margin-top:0;">🛠️ Giáo viên mở khóa sửa thông tin học viên</h3>
+    <p style="font-size:13.5px; color:var(--muted);">Nhập mật khẩu xác nhận của giáo viên để mở khóa cho phép sửa lại Họ tên / Email trên thiết bị này.</p>
+    <div class="form-group">
+      <input type="password" id="unlockPassField" class="form-control" placeholder="Nhập mật khẩu giáo viên..." onkeydown="if(event.key==='Enter') confirmUnlockProfile()" />
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <button class="btn" onclick="closeModal('unlockModal')">Đóng</button>
+      <button class="btn btn-primary" onclick="confirmUnlockProfile()">Mở khóa sửa thông tin</button>
+    </div>
+  </div>
+</div>
+
+<script id="appDataScript">
+const DEFAULT_DATA = {
+  settings: {
+    title: "MiuBeauty CBT Studio",
+    subtitle: "Hệ thống luyện thi chứng chỉ Chăm sóc da Hàn - Việt (피부미용사)",
+    theme: "theme-rose",
+    logoDataUrl: "",
+    adminPassword: "meomeo8386",
+    webhookUrl: ""
+  },
+  exams: [
+    {
+      id: "exam_sample_1",
+      title: "Đề mẫu CBT: Khử trùng & Luật vệ sinh công cộng",
+      minutes: 30,
+      questions: [
+        {
+          id: "q1",
+          ko: "소독과 멸균에 관련된 용어의 설명 중 틀린 것은?",
+          vi: "Phát biểu nào sau đây SAI khi giải thích các thuật ngữ liên quan đến khử trùng và tiệt trùng?",
+          options: [
+            { ko: "살균 : 생활력을 가지고 있는 미생물을 물리·화학적 작용에 의해 급속히 죽이는 것", vi: "Sát khuẩn: Tiêu diệt nhanh vi sinh vật sống bằng tác động lý hóa" },
+            { ko: "방부 : 병원성 미생물의 발육과 작용을 정지시켜 부패나 발효를 방지하는 것", vi: "Chống thối: Ngăn chặn sự phát triển của vi sinh vật gây bệnh để chống thối rữa/lên men" },
+            { ko: "소독 : 세균의 포자까지 완전히 사멸하는 강한 살균작용", vi: "Khử trùng: Tác dụng diệt khuẩn mạnh tiêu diệt hoàn toàn cả bào tử vi khuẩn" },
+            { ko: "멸균 : 병원성 또는 비병원성 미생물 및 포자를 가진 것을 전부 사멸·제거하는 것", vi: "Tiệt trùng: Tiêu diệt hoặc loại bỏ toàn bộ vi sinh vật gây bệnh, không gây bệnh và cả bào tử" }
+          ],
+          answer: 2,
+          explain: "핵심 포인트 (Điểm cần nhớ): Khử trùng (소독) chỉ phá hủy sinh lực của vi sinh vật gây bệnh để loại bỏ nguy cơ lây nhiễm, KHÔNG tiêu diệt được bào tử (포자). Tiêu diệt cả bào tử là Tiệt trùng (멸균)."
+        },
+        {
+          id: "q2",
+          ko: "이·미용업의 업주가 매년 받아야 하는 위생교육 시간은 몇 시간인가?",
+          vi: "Chủ cơ sở kinh doanh ngành tóc / thẩm mỹ phải tham gia đào tạo vệ sinh bao nhiêu giờ mỗi năm?",
+          options: [
+            { ko: "매년 3시간", vi: "Mỗi năm 3 giờ" },
+            { ko: "분기별 3시간", vi: "Mỗi quý 3 giờ" },
+            { ko: "매년 6시간", vi: "Mỗi năm 6 giờ" },
+            { ko: "분기별 6시간", vi: "Mỗi quý 6 giờ" }
+          ],
+          answer: 0,
+          explain: "핵심 포인트 (Điểm cần nhớ): Chủ cơ sở kinh doanh (업주) phải tham gia đào tạo vệ sinh 3 giờ mỗi năm (매년 3시간). Nhân viên làm thuê không thuộc đối tượng bắt buộc này."
+        },
+        {
+          id: "q3",
+          ko: "미용업소의 조명도 기준은 몇 룩스(lux) 이상으로 유지해야 하는가?",
+          vi: "Độ chiếu sáng bên trong cơ sở thẩm mỹ phải được duy trì ở mức tối thiểu bao nhiêu lux?",
+          options: [
+            { ko: "50룩스 이상", vi: "Từ 50 lux trở lên" },
+            { ko: "75룩스 이상", vi: "Từ 75 lux trở lên" },
+            { ko: "100룩스 이상", vi: "Từ 100 lux trở lên" },
+            { ko: "150룩스 이상", vi: "Từ 150 lux trở lên" }
+          ],
+          answer: 1,
+          explain: "핵심 포인트 (Điểm cần nhớ): Theo tiêu chuẩn quản lý vệ sinh cơ sở thẩm mỹ, độ chiếu sáng trong tiệm phải duy trì từ 75 lux trở lên (75룩스 이상)."
+        },
+        {
+          id: "q4",
+          ko: "표피의 유극층에 존재하며 피부의 면역기능을 담당하는 세포는?",
+          vi: "Tế bào nào nằm ở lớp gai của biểu bì và đảm nhận chức năng miễn dịch cho da?",
+          options: [
+            { ko: "머켈 세포", vi: "Tế bào Merkel" },
+            { ko: "말피기 세포", vi: "Tế bào Malpighi" },
+            { ko: "랑게르한스 세포", vi: "Tế bào Langerhans" },
+            { ko: "각질형성 세포", vi: "Tế bào sừng (Keratinocyte)" }
+          ],
+          answer: 2,
+          explain: "핵심 포인트 (Điểm cần nhớ): Tế bào Langerhans (랑게르한스 세포) nằm ở lớp gai (유극층), nhận diện kháng nguyên và đảm nhận chức năng miễn dịch của da."
+        }
+      ]
+    }
+  ]
+};
+
+const STORAGE_KEYS = {
+  DATA: "miubeauty_cbt_data_v2",
+  PROFILE: "miubeauty_locked_profile_v2",
+  DEVICE_ID: "miubeauty_device_id_v2",
+  HISTORY: "miubeauty_history_v2",
+  DRAFT: "miubeauty_quiz_draft_v2"
+};
+
+let appData = JSON.parse(localStorage.getItem(STORAGE_KEYS.DATA)) || JSON.parse(JSON.stringify(DEFAULT_DATA));
+let lockedProfile = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROFILE)) || null;
+let quizHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY)) || [];
+let isAdminAuthenticated = false;
+
+let activeQuiz = null;
+let timerInterval = null;
+let lastResultRecord = null;
+
+function getDeviceId() {
+  let id = localStorage.getItem(STORAGE_KEYS.DEVICE_ID);
+  if (!id) {
+    const part1 = Math.random().toString(36).substring(2, 6).toUpperCase();
+    const part2 = Math.random().toString(36).substring(2, 6).toUpperCase();
+    id = `MIU-${part1}-${part2}`;
+    localStorage.setItem(STORAGE_KEYS.DEVICE_ID, id);
+  }
+  return id;
+}
+
+function initApp() {
+  document.getElementById("deviceBadge").textContent = "Thiết bị: " + getDeviceId();
+  applyBranding();
+  renderProfileState();
+  renderExamList();
+  renderHistoryTable();
+
+  const params = new URLSearchParams(window.location.search);
+  const isAdminLink = params.get("admin") === "1";
+  const isUnlockLink = params.get("unlock") === "1";
+
+  if (isAdminLink) {
+    document.getElementById("adminEntryBtn").classList.remove("hidden");
+    openAdminGate();
+  }
+  if (isUnlockLink && lockedProfile) {
+    document.getElementById("teacherUnlockBtn").classList.remove("hidden");
+    openUnlockProfileModal();
+  }
+
+  // Secret keyboard shortcut Ctrl+Shift+A for teacher
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
+      document.getElementById("adminEntryBtn").classList.remove("hidden");
+      openAdminGate();
+    }
+  });
+
+  // Check interrupted quiz draft
+  const savedDraft = JSON.parse(localStorage.getItem(STORAGE_KEYS.DRAFT));
+  if (savedDraft && savedDraft.questions && savedDraft.questions.length > 0) {
+    if (confirm(`Phát hiện bài thi "${savedDraft.title}" đang làm dở. Bạn có muốn tiếp tục làm bài không?`)) {
+      activeQuiz = savedDraft;
+      startQuizUI();
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.DRAFT);
+    }
+  }
+}
+
+function applyBranding() {
+  const s = appData.settings;
+  document.body.className = s.theme || "theme-rose";
+  document.getElementById("brandTitle").textContent = s.title;
+  document.getElementById("brandSubtitle").textContent = s.subtitle;
+  const logoBox = document.getElementById("brandLogoBox");
+  if (s.logoDataUrl) {
+    logoBox.innerHTML = `<img src="${s.logoDataUrl}" alt="Logo" />`;
+  } else {
+    logoBox.textContent = (s.title || "MB").substring(0, 2).toUpperCase();
+  }
+}
+
+function renderProfileState() {
+  const nameInput = document.getElementById("stuName");
+  const emailInput = document.getElementById("stuEmail");
+  const classInput = document.getElementById("stuClass");
+  const saveBtn = document.getElementById("saveProfileBtn");
+  const unlockBtn = document.getElementById("teacherUnlockBtn");
+  const statusArea = document.getElementById("profileStatusArea");
+
+  const params = new URLSearchParams(window.location.search);
+  const showUnlock = isAdminAuthenticated || params.get("unlock") === "1" || params.get("admin") === "1";
+
+  if (lockedProfile) {
+    nameInput.value = lockedProfile.name;
+    emailInput.value = lockedProfile.email;
+    classInput.value = lockedProfile.classInfo;
+    nameInput.disabled = true;
+    emailInput.disabled = true;
+    classInput.disabled = true;
+    saveBtn.classList.add("hidden");
+    statusArea.innerHTML = `<span class="badge badge-ok">✅ Đã xác thực & Khóa trên thiết bị</span>`;
+    if (showUnlock) {
+      unlockBtn.classList.remove("hidden");
+    } else {
+      unlockBtn.classList.add("hidden");
+    }
+  } else {
+    nameInput.disabled = false;
+    emailInput.disabled = false;
+    classInput.disabled = false;
+    saveBtn.classList.remove("hidden");
+    unlockBtn.classList.add("hidden");
+    statusArea.innerHTML = `<span class="badge badge-lock">⚠️ Chưa khóa hồ sơ</span>`;
+  }
+}
+
+function lockStudentProfile() {
+  const name = document.getElementById("stuName").value.trim();
+  const email = document.getElementById("stuEmail").value.trim().toLowerCase();
+  const classInfo = document.getElementById("stuClass").value.trim();
+
+  if (!name || !email || !classInfo) {
+    alert("Vui lòng nhập đầy đủ Họ tên, Email và Số điện thoại / Lớp học!");
+    return;
+  }
+  if (!email.includes("@")) {
+    alert("Vui lòng nhập đúng định dạng Email (ví dụ: ten@gmail.com)!");
+    return;
+  }
+  if (!confirm(`Xác nhận khóa thông tin:
+- Họ tên: ${name}
+- Email: ${email}
+- SĐT/Lớp: ${classInfo}
+
+Sau khi khóa, bạn sẽ không thể tự đổi tên trên thiết bị này. Tiếp tục?`)) {
+    return;
+  }
+
+  lockedProfile = {
+    name,
+    email,
+    classInfo,
+    deviceId: getDeviceId(),
+    lockedAt: new Date().toLocaleString("vi-VN")
+  };
+  localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(lockedProfile));
+  renderProfileState();
+  renderHistoryTable();
+  sendWebhookEvent("REGISTER_PROFILE", lockedProfile);
+  alert("Đã khóa hồ sơ thành công! Bạn có thể bắt đầu chọn đề thi.");
+}
+
+function openUnlockProfileModal() {
+  document.getElementById("unlockPassField").value = "";
+  document.getElementById("unlockModal").classList.remove("hidden");
+}
+
+function confirmUnlockProfile() {
+  const pass = document.getElementById("unlockPassField").value;
+  if (pass === appData.settings.adminPassword) {
+    lockedProfile = null;
+    localStorage.removeItem(STORAGE_KEYS.PROFILE);
+    closeModal("unlockModal");
+    renderProfileState();
+    alert("Đã mở khóa hồ sơ! Học viên có thể nhập lại thông tin chính xác và bấm Khóa hồ sơ.");
+  } else {
+    alert("Mật khẩu giáo viên không chính xác!");
+  }
+}
+
+function renderExamList() {
+  const grid = document.getElementById("examListGrid");
+  grid.innerHTML = "";
+  appData.exams.forEach((ex) => {
+    const div = document.createElement("div");
+    div.className = "exam-card";
+    div.innerHTML = `
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span class="badge">${ex.questions.length} câu hỏi</span>
+          <span style="font-size:12.5px; color:var(--muted);">⏱ ${ex.minutes} phút</span>
+        </div>
+        <h3 style="margin:10px 0 4px; font-size:16px;">${ex.title}</h3>
+      </div>
+      <button class="btn btn-primary" onclick="startExam('${ex.id}')">🚀 Bắt đầu làm bài</button>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function startExam(examId, customQuestions = null, customTitle = null) {
+  if (!lockedProfile) {
+    alert("Vui lòng nhập thông tin cá nhân và bấm 'Xác nhận & Khóa hồ sơ' trước khi vào thi!");
+    document.getElementById("stuName").focus();
+    return;
+  }
+
+  const baseExam = appData.exams.find((e) => e.id === examId);
+  let sourceQuestions = customQuestions || (baseExam ? baseExam.questions : []);
+  if (!sourceQuestions.length) {
+    alert("Bộ đề này chưa có câu hỏi!");
+    return;
+  }
+
+  const doShuffleQ = document.getElementById("shuffleQ").checked;
+  const doShuffleOpt = document.getElementById("shuffleOpt").checked;
+
+  let prepared = sourceQuestions.map((q) => {
+    let opts = q.options.map((o, idx) => ({ ...o, isCorrect: idx === q.answer }));
+    if (doShuffleOpt) opts = shuffleArray(opts);
+    const newAns = opts.findIndex((o) => o.isCorrect);
+    return {
+      id: q.id,
+      ko: q.ko,
+      vi: q.vi,
+      options: opts,
+      answer: newAns,
+      explain: q.explain || ""
+    };
+  });
+
+  if (doShuffleQ && !customQuestions) {
+    prepared = shuffleArray(prepared);
+  }
+
+  const minutes = baseExam ? baseExam.minutes : Math.max(10, prepared.length);
+  activeQuiz = {
+    examId: examId || "retry",
+    title: customTitle || (baseExam ? baseExam.title : "Ôn tập câu làm sai"),
+    questions: prepared,
+    userAnswers: new Array(prepared.length).fill(null),
+    flags: new Array(prepared.length).fill(false),
+    currentIndex: 0,
+    remainingSeconds: minutes * 60
+  };
+
+  saveQuizDraft();
+  startQuizUI();
+}
+
+function startQuizUI() {
+  showView("quizView");
+  document.getElementById("activeExamTitle").textContent = activeQuiz.title;
+  document.getElementById("activeStudentInfo").textContent =
+    `Học viên: ${lockedProfile.name} (${lockedProfile.email}) • Lớp/SĐT: ${lockedProfile.classInfo}`;
+
+  clearInterval(timerInterval);
+  updateTimerText();
+  timerInterval = setInterval(() => {
+    activeQuiz.remainingSeconds--;
+    updateTimerText();
+    if (activeQuiz.remainingSeconds % 5 === 0) saveQuizDraft();
+    if (activeQuiz.remainingSeconds <= 0) {
+      clearInterval(timerInterval);
+      alert("Đã hết thời gian làm bài! Hệ thống tự động nộp bài.");
+      submitQuiz(true);
+    }
+  }, 1000);
+
+  renderCurrentQuestion();
+  renderOMR();
+}
+
+function updateTimerText() {
+  const m = Math.floor(Math.max(0, activeQuiz.remainingSeconds) / 60);
+  const s = Math.max(0, activeQuiz.remainingSeconds) % 60;
+  document.getElementById("timerDisplay").textContent =
+    `⏱ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function saveQuizDraft() {
+  if (activeQuiz) {
+    localStorage.setItem(STORAGE_KEYS.DRAFT, JSON.stringify(activeQuiz));
+  }
+}
+
+function renderCurrentQuestion() {
+  const idx = activeQuiz.currentIndex;
+  const q = activeQuiz.questions[idx];
+  const total = activeQuiz.questions.length;
+  const chosen = activeQuiz.userAnswers[idx];
+  const isFlagged = activeQuiz.flags[idx];
+  const labels = ["①", "②", "③", "④"];
+
+  const box = document.getElementById("questionBox");
+  box.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <span class="badge">Câu ${idx + 1} / ${total}</span>
+      <button class="btn btn-sm" onclick="toggleFlag(${idx})">${isFlagged ? "⚑ Đã gắn cờ" : "⚐ Đánh dấu xem lại"}</button>
+    </div>
+    <div style="font-size:17px; font-weight:700; line-height:1.5;">${q.ko}</div>
+    <div class="vi-text" style="margin-bottom:16px;">${q.vi || ""}</div>
+    <div>
+      ${q.options.map((opt, oIdx) => `
+        <div class="option-item ${chosen === oIdx ? "selected" : ""}" onclick="selectOption(${idx}, ${oIdx})">
+          <div style="font-weight:800; color:var(--primary);">${labels[oIdx]}</div>
+          <div>
+            <div>${opt.ko}</div>
+            <div class="vi-text">${opt.vi || ""}</div>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+    <div style="display:flex; justify-content:space-between; margin-top:16px;">
+      <button class="btn" ${idx === 0 ? "disabled" : ""} onclick="goQuestion(${idx - 1})">⬅ Câu trước</button>
+      <button class="btn btn-primary" ${idx === total - 1 ? "disabled" : ""} onclick="goQuestion(${idx + 1})">Câu tiếp ➡</button>
+    </div>
+  `;
+}
+
+function selectOption(qIdx, optIdx) {
+  activeQuiz.userAnswers[qIdx] = optIdx;
+  saveQuizDraft();
+  renderCurrentQuestion();
+  renderOMR();
+}
+
+function toggleFlag(qIdx) {
+  activeQuiz.flags[qIdx] = !activeQuiz.flags[qIdx];
+  saveQuizDraft();
+  renderCurrentQuestion();
+  renderOMR();
+}
+
+function goQuestion(idx) {
+  if (idx >= 0 && idx < activeQuiz.questions.length) {
+    activeQuiz.currentIndex = idx;
+    renderCurrentQuestion();
+    renderOMR();
+  }
+}
+
+function renderOMR() {
+  const grid = document.getElementById("omrGrid");
+  const total = activeQuiz.questions.length;
+  const answeredCount = activeQuiz.userAnswers.filter((v) => v !== null).length;
+  document.getElementById("progressText").textContent = `${answeredCount}/${total} câu`;
+
+  grid.innerHTML = activeQuiz.questions.map((_, i) => {
+    const cls = [
+      "omr-btn",
+      activeQuiz.userAnswers[i] !== null ? "answered" : "",
+      activeQuiz.currentIndex === i ? "current" : "",
+      activeQuiz.flags[i] ? "flagged" : ""
+    ].join(" ");
+    return `<button class="${cls}" onclick="goQuestion(${i})">${i + 1}</button>`;
+  }).join("");
+}
+
+function toggleVietnamese() {
+  document.body.classList.toggle("hide-vi");
+}
+
+function submitQuiz(auto = false) {
+  const unanswered = activeQuiz.userAnswers.filter((v) => v === null).length;
+  if (!auto && unanswered > 0) {
+    if (!confirm(`Bạn còn ${unanswered} câu chưa chọn đáp án. Bạn vẫn muốn nộp bài chứ?`)) return;
+  }
+
+  clearInterval(timerInterval);
+  localStorage.removeItem(STORAGE_KEYS.DRAFT);
+
+  let correctCount = 0;
+  activeQuiz.questions.forEach((q, i) => {
+    if (activeQuiz.userAnswers[i] === q.answer) correctCount++;
+  });
+
+  const total = activeQuiz.questions.length;
+  const score = Math.round((correctCount / total) * 100);
+  const passed = score >= 60;
+
+  const record = {
+    timestamp: new Date().toLocaleString("vi-VN"),
+    name: lockedProfile.name,
+    email: lockedProfile.email,
+    classInfo: lockedProfile.classInfo,
+    deviceId: getDeviceId(),
+    examTitle: activeQuiz.title,
+    correct: correctCount,
+    total,
+    score,
+    passed
+  };
+
+  lastResultRecord = { ...record, quizSnapshot: activeQuiz };
+  quizHistory.unshift(record);
+  localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(quizHistory));
+  renderHistoryTable();
+  sendWebhookEvent("SUBMIT_RESULT", record);
+
+  showView("resultView");
+  document.getElementById("scoreValue").textContent = `${score} điểm (${correctCount}/${total})`;
+  const passEl = document.getElementById("passStatusText");
+  passEl.textContent = passed ? "🎉 ĐẠT CHUẨN CBT (합격 - Từ 60 điểm trở lên)" : "⚠️ CHƯA ĐẠT CHUẨN (불합격 - Cần từ 60 điểm)";
+  passEl.style.color = passed ? "var(--success)" : "var(--danger)";
+  document.getElementById("resultMetaText").textContent =
+    `Học viên: ${record.name} | Email: ${record.email} | Thiết bị: ${record.deviceId} | Thời gian: ${record.timestamp}`;
+
+  renderReviewList();
+}
+
+function renderReviewList() {
+  const wrongOnly = document.getElementById("filterWrongOnly").checked;
+  const snap = lastResultRecord.quizSnapshot;
+  const labels = ["①", "②", "③", "④"];
+  const list = document.getElementById("reviewList");
+
+  list.innerHTML = snap.questions.map((q, i) => {
+    const userAns = snap.userAnswers[i];
+    const isCorrect = userAns === q.answer;
+    if (wrongOnly && isCorrect) return "";
+
+    return `
+      <div style="border:1px solid #e2e8f0; border-radius:10px; padding:14px; margin-bottom:12px; background:${isCorrect ? "#f0fdf4" : "#fef2f2"};">
+        <div style="font-weight:700; margin-bottom:6px;">
+          Câu ${i + 1}: ${isCorrect ? "✅ Đúng" : "❌ Sai"} — ${q.ko}
+        </div>
+        <div class="vi-text" style="margin-bottom:8px;">${q.vi || ""}</div>
+        ${q.options.map((o, oIdx) => {
+          let tag = "";
+          if (oIdx === q.answer) tag = " <strong>[Đáp án đúng]</strong>";
+          else if (oIdx === userAns) tag = " <strong>[Bạn chọn]</strong>";
+          return `<div style="font-size:13.5px; padding:3px 0; color:${oIdx === q.answer ? "#15803d" : (oIdx === userAns ? "#dc2626" : "#334155")}">
+            ${labels[oIdx]} ${o.ko} ${o.vi ? `(${o.vi})` : ""}${tag}
+          </div>`;
+        }).join("")}
+        ${q.explain ? `<div style="margin-top:8px; padding:8px 10px; background:#fff; border-radius:6px; font-size:13px; border-left:3px solid var(--primary);">${q.explain}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+function retryWrongQuestions() {
+  const snap = lastResultRecord.quizSnapshot;
+  const wrongQs = snap.questions.filter((q, i) => snap.userAnswers[i] !== q.answer);
+  if (!wrongQs.length) {
+    alert("Chúc mừng! Bạn đã làm đúng 100% câu hỏi, không có câu sai để làm lại.");
+    return;
+  }
+  startExam("retry", wrongQs, `Ôn lại câu sai (${snap.title})`);
+}
+
+function copyResultReport() {
+  const r = lastResultRecord;
+  const text = `[BÁO CÁO KẾT QUẢ THI CBT]
+- Học viên: ${r.name}
+- Email: ${r.email}
+- Lớp/SĐT: ${r.classInfo}
+- Bộ đề: ${r.examTitle}
+- Điểm số: ${r.score}/100 (${r.correct}/${r.total} câu) - ${r.passed ? "ĐẠT" : "CHƯA ĐẠT"}
+- Mã thiết bị: ${r.deviceId}
+- Thời gian: ${r.timestamp}`;
+  navigator.clipboard.writeText(text).then(() => alert("Đã sao chép báo cáo kết quả! Bạn có thể dán gửi cho giáo viên."));
+}
+
+function renderHistoryTable() {
+  const tbody = document.getElementById("historyTableBody");
+  const filtered = (!isAdminAuthenticated && lockedProfile)
+    ? quizHistory.filter((h) => h.email === lockedProfile.email)
+    : quizHistory;
+
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted);">Chưa có dữ liệu bài thi nào.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.map((h) => `
+    <tr>
+      <td>${h.timestamp}</td>
+      <td><strong>${h.name}</strong><br/><span style="font-size:12px; color:var(--muted);">${h.classInfo}</span></td>
+      <td>${h.email}</td>
+      <td>${h.examTitle}</td>
+      <td><strong>${h.score}</strong> (${h.correct}/${h.total})</td>
+      <td style="color:${h.passed ? "var(--success)" : "var(--danger)"}; font-weight:700;">${h.passed ? "ĐẠT" : "CHƯA ĐẠT"}</td>
+      <td><code>${h.deviceId}</code></td>
+    </tr>
+  `).join("");
+}
+
+function exportHistoryCSV() {
+  const rows = [["Thoi gian", "Ho ten", "Email", "Lop/SDT", "Bo de", "So cau dung", "Tong cau", "Diem", "Ket qua", "Ma thiet bi"]];
+  quizHistory.forEach((h) => {
+    rows.push([h.timestamp, h.name, h.email, h.classInfo, h.examTitle, h.correct, h.total, h.score, h.passed ? "DAT" : "CHUA DAT", h.deviceId]);
+  });
+  const csvContent = "﻿" + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("
+");
+  downloadFile(csvContent, "lich_su_thi_cbt.csv", "text/csv;charset=utf-8;");
+}
+
+function sendWebhookEvent(type, payload) {
+  const url = appData.settings.webhookUrl;
+  if (!url) return;
+  fetch(url, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ event: type, ...payload })
+  }).catch(() => {});
+}
+
+// ADMIN FUNCTIONS
+function openAdminGate() {
+  if (isAdminAuthenticated) {
+    showView("adminView");
+    refreshAdminUI();
+    return;
+  }
+  document.getElementById("adminPassField").value = "";
+  document.getElementById("adminModal").classList.remove("hidden");
+}
+
+function verifyAdminPass() {
+  const input = document.getElementById("adminPassField").value;
+  if (input === appData.settings.adminPassword) {
+    isAdminAuthenticated = true;
+    closeModal("adminModal");
+    renderProfileState();
+    showView("adminView");
+    refreshAdminUI();
+  } else {
+    alert("Mật khẩu quản trị không đúng!");
+  }
+}
+
+function refreshAdminUI() {
+  const select = document.getElementById("admTargetExam");
+  select.innerHTML = appData.exams.map((e) => `<option value="${e.id}">${e.title} (${e.questions.length} câu)</option>`).join("");
+
+  const list = document.getElementById("adminExamList");
+  list.innerHTML = appData.exams.map((e) => `
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:10px; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:8px;">
+      <div><strong>${e.title}</strong> — ${e.questions.length} câu (${e.minutes} phút)</div>
+      <button class="btn btn-sm btn-danger" onclick="deleteExamSet('${e.id}')">🗑️ Xóa đề</button>
+    </div>
+  `).join("");
+
+  document.getElementById("admBrandTitle").value = appData.settings.title;
+  document.getElementById("admBrandSub").value = appData.settings.subtitle;
+  document.getElementById("admTheme").value = appData.settings.theme;
+  document.getElementById("admPasswordInput").value = appData.settings.adminPassword;
+  document.getElementById("admWebhookUrl").value = appData.settings.webhookUrl || "";
+}
+
+function switchAdminTab(tabId) {
+  ["tabAddQ", "tabManageExams", "tabStudents", "tabBranding"].forEach((id) => {
+    document.getElementById(id).classList.toggle("hidden", id !== tabId);
+  });
+}
+
+function addNewQuestion() {
+  const examId = document.getElementById("admTargetExam").value;
+  const ko = document.getElementById("admQKo").value.trim();
+  const vi = document.getElementById("admQVi").value.trim();
+  const opts = [0, 1, 2, 3].map((i) => ({
+    ko: document.getElementById(`admOpt${i}Ko`).value.trim(),
+    vi: document.getElementById(`admOpt${i}Vi`).value.trim()
+  }));
+  const answer = parseInt(document.getElementById("admCorrectIdx").value, 10);
+  const explain = document.getElementById("admExplain").value.trim();
+
+  if (!ko || opts.some((o) => !o.ko)) {
+    alert("Vui lòng nhập đầy đủ câu hỏi và 4 đáp án tiếng Hàn!");
+    return;
+  }
+
+  const exam = appData.exams.find((e) => e.id === examId);
+  if (!exam) return;
+  exam.questions.push({ id: "q_" + Date.now(), ko, vi, options: opts, answer, explain });
+  persistAppData();
+  renderExamList();
+  refreshAdminUI();
+
+  document.getElementById("admQKo").value = "";
+  document.getElementById("admQVi").value = "";
+  [0, 1, 2, 3].forEach((i) => {
+    document.getElementById(`admOpt${i}Ko`).value = "";
+    document.getElementById(`admOpt${i}Vi`).value = "";
+  });
+  document.getElementById("admExplain").value = "";
+  alert("Đã thêm câu hỏi mới vào bộ đề!");
+}
+
+function createNewExamSet() {
+  const title = document.getElementById("newExamName").value.trim();
+  const minutes = parseInt(document.getElementById("newExamMinutes").value, 10) || 60;
+  if (!title) {
+    alert("Vui lòng nhập tên bộ đề mới!");
+    return;
+  }
+  appData.exams.push({ id: "exam_" + Date.now(), title, minutes, questions: [] });
+  persistAppData();
+  renderExamList();
+  refreshAdminUI();
+  document.getElementById("newExamName").value = "";
+  alert("Đã tạo bộ đề mới! Hãy chuyển sang tab 'Thêm câu hỏi' để nhập câu hỏi.");
+}
+
+function deleteExamSet(id) {
+  if (appData.exams.length <= 1) {
+    alert("Cần giữ lại ít nhất 1 bộ đề trong hệ thống.");
+    return;
+  }
+  if (!confirm("Bạn có chắc muốn xóa bộ đề này?")) return;
+  appData.exams = appData.exams.filter((e) => e.id !== id);
+  persistAppData();
+  renderExamList();
+  refreshAdminUI();
+}
+
+function uploadBrandLogo(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    appData.settings.logoDataUrl = e.target.result;
+    persistAppData();
+    applyBranding();
+    alert("Đã cập nhật logo trung tâm!");
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveBrandingSettings() {
+  appData.settings.title = document.getElementById("admBrandTitle").value.trim() || "MiuBeauty CBT Studio";
+  appData.settings.subtitle = document.getElementById("admBrandSub").value.trim();
+  appData.settings.theme = document.getElementById("admTheme").value;
+  const newPass = document.getElementById("admPasswordInput").value.trim();
+  if (newPass) appData.settings.adminPassword = newPass;
+  appData.settings.webhookUrl = document.getElementById("admWebhookUrl").value.trim();
+
+  persistAppData();
+  applyBranding();
+  alert("Đã lưu cài đặt hệ thống!");
+}
+
+function adminResetCurrentDeviceProfile() {
+  if (!confirm("Mở khóa thông tin học viên trên thiết bị hiện tại?")) return;
+  lockedProfile = null;
+  localStorage.removeItem(STORAGE_KEYS.PROFILE);
+  renderProfileState();
+  alert("Đã mở khóa hồ sơ trên thiết bị này!");
+}
+
+function exportExamPackJSON() {
+  const pack = {
+    exportedAt: new Date().toISOString(),
+    settings: {
+      title: appData.settings.title,
+      subtitle: appData.settings.subtitle,
+      theme: appData.settings.theme,
+      logoDataUrl: appData.settings.logoDataUrl
+    },
+    exams: appData.exams
+  };
+  downloadFile(JSON.stringify(pack, null, 2), "goi_de_thi_cbt.json", "application/json");
+}
+
+function importExamPack(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const pack = JSON.parse(e.target.result);
+      if (pack.exams && Array.isArray(pack.exams)) {
+        appData.exams = pack.exams;
+        if (pack.settings) {
+          appData.settings.title = pack.settings.title || appData.settings.title;
+          appData.settings.subtitle = pack.settings.subtitle || appData.settings.subtitle;
+          appData.settings.theme = pack.settings.theme || appData.settings.theme;
+          appData.settings.logoDataUrl = pack.settings.logoDataUrl || appData.settings.logoDataUrl;
+        }
+        persistAppData();
+        applyBranding();
+        renderExamList();
+        alert(`Đã cập nhật thành công ${pack.exams.length} bộ đề mới từ giáo viên! Lịch sử điểm thi của bạn vẫn được giữ nguyên.`);
+      } else {
+        alert("Tệp gói đề không hợp lệ!");
+      }
+    } catch (err) {
+      alert("Lỗi đọc tệp gói đề (.json)!");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function exportStandaloneHTML() {
+  const cloneDoc = document.documentElement.cloneNode(true);
+  const scriptTag = cloneDoc.querySelector("#appDataScript");
+  const serialized = JSON.stringify(appData, null, 2);
+  scriptTag.textContent = scriptTag.textContent.replace(
+    /const DEFAULT_DATA = \{[\s\S]*?
+\};
+/,
+    `const DEFAULT_DATA = ${serialized};
+`
+  );
+  const fullHtml = "<!DOCTYPE html>
+" + cloneDoc.outerHTML;
+  downloadFile(fullHtml, "index.html", "text/html;charset=utf-8");
+}
+
+function persistAppData() {
+  localStorage.setItem(STORAGE_KEYS.DATA, JSON.stringify(appData));
+}
+
+function showView(viewId) {
+  ["homeView", "quizView", "resultView", "historyView", "adminView"].forEach((id) => {
+    document.getElementById(id).classList.toggle("hidden", id !== viewId);
+  });
+  if (viewId === "historyView") renderHistoryTable();
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.add("hidden");
+}
+
+function downloadFile(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+initApp();
+</script>
+</body>
+</html>
